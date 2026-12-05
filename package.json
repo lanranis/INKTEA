@@ -1,0 +1,22 @@
+{
+  "name": "mydaily",
+  "private": true,
+  "version": "0.1.0",
+  "description": "MyDaily — 高审美图文记录应用（Threads 极简流 + 免费 AI 白边抠图 + 宣纸清润泼墨热力图）",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"npm --workspace @mydaily/server run dev\" \"npm --workspace @mydaily/web run dev\"",
+    "dev:server": "npm --workspace @mydaily/server run dev",
+    "dev:web": "npm --workspace @mydaily/web run dev",
+    "build": "npm --workspace @mydaily/design-tokens run build && npm --workspace @mydaily/shared run build && npm --workspace @mydaily/ink-engine run build && npm --workspace @mydaily/server run build && npm --workspace @mydaily/web run build",
+    "typecheck": "npm --workspace @mydaily/design-tokens run typecheck && npm --workspace @mydaily/shared run typecheck && npm --workspace @mydaily/ink-engine run typecheck && npm --workspace @mydaily/server run typecheck && npm --workspace @mydaily/web run typecheck",
+    "test": "npm --workspace @mydaily/ink-engine run test && npm --workspace @mydaily/server run test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  }
+}
