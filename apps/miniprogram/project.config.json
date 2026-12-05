@@ -1,0 +1,16 @@
+{
+  "description": "INKTEA 微信小程序扫码授权端",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true
+  },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "inktea-miniprogram"
+}

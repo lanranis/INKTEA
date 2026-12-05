@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="card">
+    <view class="brand">INKTEA</view>
+    <view class="title">{{status === 'done' ? '登录已确认' : '确认登录网页端'}}</view>
+    <view class="desc">
+      <text wx:if="{{status === 'done'}}">网页端将在 1–2 秒内自动进入，你可以关闭此页面。</text>
+      <text wx:elif="{{!ticket}}">请通过 INKTEA 网页端「微信登录」扫一扫打开此页。</text>
+      <text wx:else>即将使用当前微信账号授权登录 INKTEA 电脑网页端。</text>
+    </view>
+
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+
+    <button
+      wx:if="{{ticket && status !== 'done'}}"
+      class="primary-btn"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+      bindtap="handleConfirm"
+    >
+      确认登录
+    </button>
+  </view>
+</view>
